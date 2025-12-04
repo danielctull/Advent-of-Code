@@ -14,7 +14,14 @@ public enum Day01: Day {
   }
 
   public static func part2(_ input: Input) throws -> Int {
-    0
+    try input.lines
+      .map(Rotation.init)
+      .reductions([Dial(modulo: 100, value: 50)]) { dials, rotation in
+        try rotation.steps.reductions(dials.last.unwrapped) { $0.rotate($1) }
+          .dropFirst()
+      }
+      .flatMap(\.self)
+      .count { $0.value == 0 }
   }
 }
 
@@ -27,6 +34,12 @@ private struct Rotation {
   let direction: Direction
   let amount: Int
 
+  var steps: [Rotation] {
+    (1...amount).map { _ in Rotation(direction: direction, amount: 1) }
+  }
+}
+
+extension Rotation {
   init(string: String) throws {
     var string = string
     self.direction = try Direction(string.removeFirst())
