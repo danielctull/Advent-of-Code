@@ -19,6 +19,7 @@ let package = Package(
         .library(name: "Year2022", targets: ["Year2022"]),
         .library(name: "Year2023", targets: ["Year2023"]),
         .library(name: "Year2024", targets: ["Year2024"]),
+        .library(name: "Year2025", targets: ["Year2025"]),
         .executable(name: "aoc", targets: ["AdventTool"]),
         .executable(name: "intcode", targets: ["IntcodeComputer tool"]),
     ],
@@ -252,6 +253,24 @@ let package = Package(
                 .unsafeFlags(["-enable-bare-slash-regex"]),
             ]),
 
+        // MARK: - Year2025
+
+        .target(
+            name: "Year2025",
+            dependencies: ["Advent"],
+            path: "Year2025/Sources",
+            swiftSettings: [
+                .unsafeFlags(["-enable-bare-slash-regex"]),
+            ]),
+
+        .testTarget(
+            name: "Year2025Tests",
+            dependencies: ["Advent", "Year2025"],
+            path: "Year2025/Tests",
+            resources: [.copy("Inputs")],
+            swiftSettings: [
+                .unsafeFlags(["-enable-bare-slash-regex"]),
+            ]),
     ],
     swiftLanguageVersions: [.v5]
 )
