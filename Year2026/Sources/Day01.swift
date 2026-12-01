@@ -16,6 +16,11 @@ public enum Day01: Day {
   }
 
   public static func part2(_ input: Input) throws -> Int {
-    0
+    input.integers
+      .group(by: \.self)
+      .sorted(by: \.value.count)
+      .removeFirst(3)
+      .map(\.key)
+      .reduce(1, *)
   }
 }

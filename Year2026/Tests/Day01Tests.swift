@@ -36,11 +36,33 @@ final class Day01Tests: XCTestCase {
   }
 
   func testPart2Examples() throws {
-    XCTAssertEqual(try Day01.part2([]), 0)
+    XCTAssertEqual(try Day01.part2([
+      "57",
+      "57",
+      "55",
+      "57",
+      "76",
+      "78",
+      "57",
+      "45",
+      "43",
+      "78",
+      "43",
+      "76",
+      "43",
+      "78",
+      "57",
+      "45",
+      "57",
+      "76",
+      "43",
+      "43",
+      "76",
+    ]), 193050)
   }
 
   func testPart2Puzzle() throws {
     let input = try Bundle.module.input(named: "Day01")
-    XCTAssertEqual(try Day01.part2(input), 0)
+    XCTAssertEqual(try Day01.part2(input), 0134809948)
   }
 }
