@@ -79,3 +79,14 @@ extension Collection {
         }
     }
 }
+
+extension Collection {
+
+  public func removeFirst(_ count: Int) -> Slice<Self> {
+    Slice(base: self, bounds: startIndex..<index(startIndex, offsetBy: count))
+  }
+
+  public func removeLast(_ count: Int) -> Slice<Self> {
+    Slice(base: self, bounds: index(endIndex, offsetBy: -count)..<endIndex)
+  }
+}
